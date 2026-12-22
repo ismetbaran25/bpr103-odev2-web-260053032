@@ -1,13 +1,155 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>bpr103-odev2-web-260053032</title>
+    <title>Steel Series Kafe</title>
   </head>
   <body>
-    <div id="app"></div>
+    <header class="ust-bilgi">
+      <h1>Steel Series Kafe</h1>
+      <nav class="sekmeler">
+        <button type="button" class="sekme-butonu" data-sekme="musteri">Müşteri</button>
+        <button type="button" class="sekme-butonu" data-sekme="yonetim">Yönetim</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- MÜŞTERİ SEKMESİ -->
+      <section id="musteri" class="sekme">
+        <div class="musteri-duzeni">
+          <div class="menu-alani">
+            <h2>Menü</h2>
+
+            <div class="filtreler">
+              <div class="buton-grubu">
+                <button type="button" class="kategori-butonu" data-kategori="">Tümü</button>
+                <button type="button" class="kategori-butonu" data-kategori="kahve">Kahve</button>
+                <button type="button" class="kategori-butonu" data-kategori="soguk-icecek">Soğuk içecek</button>
+                <button type="button" class="kategori-butonu" data-kategori="atistirmalik">Atıştırmalık</button>
+                <button type="button" class="kategori-butonu" data-kategori="tatli">Tatlı</button>
+              </div>
+
+              <form id="aramaFormu" class="arama-formu">
+                <label for="aramaKutusu">Ürün ara</label>
+                <input type="search" id="aramaKutusu" placeholder="ör. çikolata" />
+                <button type="submit" id="araButonu">Ara</button>
+              </form>
+
+              <div class="secenekler">
+                <label><input type="checkbox" id="vejetaryenKutusu" /> Yalnızca vejetaryen</label>
+                <label><input type="checkbox" id="stoktaKutusu" /> Yalnızca stokta olanlar</label>
+              </div>
+
+              <div class="buton-grubu">
+                <button type="button" class="siralama-butonu" data-sirala="fiyat-artan">Fiyat: artan</button>
+                <button type="button" class="siralama-butonu" data-sirala="fiyat-azalan">Fiyat: azalan</button>
+              </div>
+            </div>
+
+            <p id="istekYolu" class="kucuk-yazi"></p>
+            <p id="kurBilgisi" class="kucuk-yazi"></p>
+            <p id="menuDurumu" class="durum-yazisi"></p>
+            <div id="urunListesi" class="urun-listesi"></div>
+          </div>
+
+          <aside class="yan-alan">
+            <section class="kutu">
+              <h2>Sepetim</h2>
+              <ul id="sepetListesi" class="sepet-listesi"></ul>
+              <p id="sepetToplami" class="sepet-toplami"></p>
+              <p class="kucuk-yazi">Kesin tutar sipariş onayında gösterilir.</p>
+
+              <form id="siparisFormu" class="dikey-form">
+                <label for="masaNo">Masa numarası</label>
+                <input type="number" id="masaNo" min="1" max="30" />
+                <button type="submit" id="siparisButonu">Siparişi gönder</button>
+              </form>
+
+              <p id="siparisDurumu" class="durum-yazisi"></p>
+              <ul id="siparisHatalari" class="hata-listesi"></ul>
+              <div id="siparisOnayi"></div>
+            </section>
+
+            <section class="kutu">
+              <h2>Siparişimi takip et</h2>
+              <form id="takipFormu" class="dikey-form">
+                <label for="takipNo">Sipariş numarası</label>
+                <input type="number" id="takipNo" min="1" />
+                <button type="submit" id="takipButonu">Sorgula</button>
+              </form>
+              <p id="takipDurumu" class="durum-yazisi"></p>
+              <div id="takipSonucu"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- YÖNETİM SEKMESİ -->
+      <section id="yonetim" class="sekme">
+        <h2>İstatistikler</h2>
+        <p id="istatistikDurumu" class="durum-yazisi"></p>
+        <div id="istatistikKartlari" class="istatistik-kartlari"></div>
+
+        <div class="yonetim-duzeni">
+          <section class="kutu">
+            <h2 id="formBasligi">Ürün ekle</h2>
+            <p id="formMesaji" class="basari-yazisi"></p>
+            <ul id="formHatalari" class="hata-listesi"></ul>
+
+            <form id="urunFormu" class="dikey-form">
+              <label for="urunAd">Ad</label>
+              <input type="text" id="urunAd" />
+
+              <label for="urunKategori">Kategori</label>
+              <select id="urunKategori">
+                <option value="kahve">Kahve</option>
+                <option value="soguk-icecek">Soğuk içecek</option>
+                <option value="atistirmalik">Atıştırmalık</option>
+                <option value="tatli">Tatlı</option>
+              </select>
+
+              <label for="urunFiyat">Fiyat (TL)</label>
+              <input type="number" id="urunFiyat" />
+
+              <label for="urunAciklama">Açıklama</label>
+              <textarea id="urunAciklama" rows="3"></textarea>
+
+              <label class="yatay-etiket"><input type="checkbox" id="urunVejetaryen" /> Vejetaryen</label>
+              <label class="yatay-etiket"><input type="checkbox" id="urunStokta" checked /> Stokta</label>
+
+              <div class="buton-grubu">
+                <button type="submit" id="kaydetButonu">Ekle</button>
+                <button type="button" id="vazgecButonu">Vazgeç</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="kutu">
+            <h2>Ürünler</h2>
+            <p id="yonetimDurumu" class="durum-yazisi"></p>
+            <div id="yonetimListesi" class="yonetim-listesi"></div>
+          </section>
+        </div>
+
+        <section class="kutu">
+          <h2>Siparişler</h2>
+          <div class="buton-grubu">
+            <button type="button" class="durum-butonu" data-durum="">Tümü</button>
+            <button type="button" class="durum-butonu" data-durum="hazirlaniyor">Hazırlanıyor</button>
+            <button type="button" class="durum-butonu" data-durum="hazir">Hazır</button>
+            <button type="button" class="durum-butonu" data-durum="teslim-edildi">Teslim edildi</button>
+            <button type="button" id="yenileButonu">Yenile</button>
+          </div>
+          <p id="siparisPaneliDurumu" class="durum-yazisi"></p>
+          <div id="siparisPaneli" class="siparis-paneli"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="alt-bilgi">BPR103 Ödev 2 | İsmet Baran Kargaoğlu | 260053032</footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

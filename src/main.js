@@ -1,5 +1,6 @@
 import "./style.css";
 import { musteriBaslat, menuyuGuncelle } from "./musteri.js";
+import { yonetimBaslat, yonetimYenile } from "./yonetim.js";
 
 // Kimlik satırı: alt bilgide de aynısı yazıyor
 console.log("BPR103 Ödev 2 | İsmet Baran Kargaoğlu | 260053032");
@@ -24,7 +25,7 @@ for (const buton of sekmeButonlari) {
     if (buton.dataset.sekme === "musteri") {
       menuyuGuncelle();
     } else {
-      // Yönetim sekmesi bir sonraki adımda eklenecek
+      yonetimYenile();
     }
   });
 }
@@ -34,3 +35,4 @@ const kayitliSekme = localStorage.getItem(SEKME_ANAHTARI);
 sekmeyiAc(kayitliSekme === "yonetim" ? "yonetim" : "musteri");
 
 musteriBaslat();
+yonetimBaslat();

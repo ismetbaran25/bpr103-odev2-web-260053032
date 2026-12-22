@@ -87,3 +87,4 @@ Uygulama `http://localhost:5173` adresinde açılır. Yayın için `npm run buil
 ## Bilinen sınırlar
 
 API, Render'ın ücretsiz planında çalışıyor. Sunucu 15 dakika istek almazsa uyur ve ilk istek bir dakikaya kadar sürebilir; bu sırada ekranda "Yükleniyor..." görünür. Veriler sunucudaki JSON dosyalarında tutulduğu için sunucu yeniden başladığında ya da uyuyup uyandığında eklenen ürünler, yapılan değişiklikler ve siparişler kaybolur; veriler depodaki ilk haline döner. Gerçek bir uygulamada bu sorun veritabanı kullanılarak çözülür.
+Teslim edilen rapor `rapor/` klasöründedir.
